@@ -329,16 +329,16 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-3 h-16">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-2 sm:gap-3 h-16">
           {/* Left Zone: Mobile/Tablet Drawer Button (first left) + Brand Wordmark */}
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
             {/* Left-to-Right Drawer Trigger — Mobile & Tablet Screen Sizes Only */}
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.93 }}
               onClick={() => setDrawerOpen((prev) => !prev)}
-              className="xl:hidden w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center justify-center shrink-0"
+              className="xl:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center justify-center shrink-0"
               aria-label="Open Navigation Drawer"
               aria-expanded={drawerOpen}
               title="Open Menu Drawer"
@@ -351,13 +351,13 @@ export const Navbar: React.FC = () => {
               whileTap={{ scale: 0.97 }}
               transition={{ duration: 0.16, ease: EASE_OUT }}
               onClick={() => handleNavClick('home')}
-              className="flex items-center gap-2.5 text-left focus:outline-hidden group"
+              className="flex items-center gap-2 sm:gap-2.5 text-left focus:outline-hidden group min-w-0"
               data-no-translate="true"
             >
-              <div className="w-9 h-9 rounded-lg bg-blue-700 flex items-center justify-center text-white shadow-xs group-hover:shadow-md transition-shadow">
-                <GraduationCap className="w-5 h-5 group-hover:-rotate-6 transition-transform duration-200" />
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-blue-700 flex items-center justify-center text-white shadow-xs group-hover:shadow-md transition-shadow shrink-0">
+                <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 group-hover:-rotate-6 transition-transform duration-200" />
               </div>
-              <span className="text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap">
+              <span className="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap">
                 {h.brandPrefix}
                 <span className="text-blue-700">{h.brandHighlight}</span>
               </span>
@@ -391,7 +391,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Right Controls: Dark/Light + ENG/हिन्दी placed right BEFORE Login / User Menu */}
-          <div className="flex items-center gap-2 shrink-0 relative">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 relative">
             {/* Theme (Dark / Light) Toggle Icon with rotating morph */}
             <motion.button
               type="button"
@@ -400,7 +400,7 @@ export const Navbar: React.FC = () => {
               onClick={toggleTheme}
               title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className="w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors duration-300 shrink-0 overflow-hidden"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors duration-300 shrink-0 overflow-hidden"
               data-no-translate="true"
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -438,7 +438,7 @@ export const Navbar: React.FC = () => {
               onClick={toggleLanguage}
               title={language === 'en' ? 'हिन्दी में बदलें' : 'Switch to English'}
               aria-label={language === 'en' ? 'Switch language to Hindi' : 'Switch language to English'}
-              className={`h-9 px-2.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-colors duration-300 whitespace-nowrap shrink-0 overflow-hidden ${
+              className={`h-8 sm:h-9 px-2 sm:px-2.5 rounded-xl border text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 transition-colors duration-300 whitespace-nowrap shrink-0 overflow-hidden ${
                 language === 'hi'
                   ? 'border-blue-600 bg-blue-50 text-blue-700'
                   : 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700'
@@ -459,15 +459,15 @@ export const Navbar: React.FC = () => {
               </AnimatePresence>
             </motion.button>
 
-            {/* Auth / User Menu (Desktop & Tablet) */}
-            <div className="hidden sm:flex items-center gap-2">
+            {/* Auth / User Menu (Mobile, Tablet & Desktop) */}
+            <div className="flex items-center gap-1.5 sm:gap-2">
               {isAuthenticated && currentUser ? (
                 <div className="relative">
                   <button
                     onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                    className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors text-left"
+                    className="flex items-center gap-2 sm:gap-2.5 px-1.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors text-left"
                   >
-                    <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-800 font-bold text-xs flex items-center justify-center">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-100 text-blue-800 font-bold text-xs flex items-center justify-center">
                       {currentUser.name
                         .split(' ')
                         .map((n) => n[0])
@@ -525,16 +525,16 @@ export const Navbar: React.FC = () => {
                 <>
                   <button
                     onClick={() => handleNavClick('login')}
-                    className="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                    className="h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold flex items-center gap-1 sm:gap-1.5 transition-colors whitespace-nowrap"
                   >
-                    <KeyRound className="w-3.5 h-3.5" />
+                    <KeyRound className="w-3.5 h-3.5 shrink-0" />
                     <span>{h.loginButtonText}</span>
                   </button>
                   <button
                     onClick={() => handleNavClick('student-registration')}
-                    className="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors whitespace-nowrap"
+                    className="hidden sm:flex h-9 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold items-center gap-1.5 shadow-xs transition-colors whitespace-nowrap"
                   >
-                    <UserPlus className="w-3.5 h-3.5" />
+                    <UserPlus className="w-3.5 h-3.5 shrink-0" />
                     <span>{h.registerButtonText}</span>
                   </button>
                 </>
