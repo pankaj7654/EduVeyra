@@ -1,0 +1,6 @@
+{
+  "name": "EduVeyra - Student Academic & Career Platform",
+  "description": "All-in-one Student Learning, Academic Project Marketplace, Interview Preparation, and Career Development Platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
