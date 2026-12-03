@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => {
     base: mode === 'development' ? '/' : '/EduVeyra/',
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {
