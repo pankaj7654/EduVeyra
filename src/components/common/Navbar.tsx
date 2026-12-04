@@ -430,7 +430,7 @@ export const Navbar: React.FC = () => {
               </AnimatePresence>
             </motion.button>
 
-            {/* Language (ENG / हिन्दी) Toggle Icon with smooth label swap (Tablet & Desktop; available in drawer on mobile) */}
+            {/* Language (ENG / हिन्दी) Toggle Icon with smooth label swap */}
             <motion.button
               type="button"
               whileHover={{ scale: 1.04 }}
@@ -438,7 +438,7 @@ export const Navbar: React.FC = () => {
               onClick={toggleLanguage}
               title={language === 'en' ? 'हिन्दी में बदलें' : 'Switch to English'}
               aria-label={language === 'en' ? 'Switch language to Hindi' : 'Switch language to English'}
-              className={`hidden sm:flex h-9 px-2.5 rounded-xl border text-xs font-bold items-center gap-1.5 transition-colors duration-300 whitespace-nowrap shrink-0 overflow-hidden ${
+              className={`h-8 sm:h-9 px-2 sm:px-2.5 rounded-xl border text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 transition-colors duration-300 whitespace-nowrap shrink-0 overflow-hidden ${
                 language === 'hi'
                   ? 'border-blue-600 bg-blue-50 text-blue-700'
                   : 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700'
